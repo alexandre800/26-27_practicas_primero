@@ -43,4 +43,7 @@ $nombreImagen = "../../imagenes/puntos/{$ip}_{$navegador}.jpeg";
 
 //obtener fichero con los puntos
 $ficheroPuntos = "../../ficheros/puntos_{$ip}_{$navegador}.dat";
+
+//array con los puntos que debe ser accesible por imagen.php
+//e index.php en la relación 7
 $arrayPuntos = [];
