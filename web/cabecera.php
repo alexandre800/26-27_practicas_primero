@@ -47,3 +47,8 @@ $ficheroPuntos = "../../ficheros/puntos_{$ip}_{$navegador}.dat";
 //array con los puntos que debe ser accesible por imagen.php
 //e index.php en la relación 7
 $arrayPuntos = [];
+
+
+//-------------para la relación 8
+const COLORESTEXTO = ["black", "white", "blue", "brown"];
+const COLORESFONDO = ["white", "red", "green", "blue", "purple"];

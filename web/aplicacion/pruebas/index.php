@@ -35,5 +35,6 @@ function cuerpo(){
     <a href="cargaPagina.php">carga página</a>
     <a href="pruebaFicheros.php">prueba ficheros</a>
     <a href="pruebaImagen.php">prueba imagen</a>
+    <a href="pruebaCookies.php">prueba cookies</a>
 <?php
 }
