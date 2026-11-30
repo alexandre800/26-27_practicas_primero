@@ -1,6 +1,6 @@
 services:
   bd:
-    image: mysql
+    image: public.ecr.aws/docker/library/mysql:latest
     # environment:
       # definidos en el archivo .env Creo .env-copia que se debe renombrar a .env
       # MYSQL_DATABASE: prueba 
@@ -27,7 +27,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - 8085:80
+      - 8090:80
 
   phpmyadmin:
     image: phpmyadmin
