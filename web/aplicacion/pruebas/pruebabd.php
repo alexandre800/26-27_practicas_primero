@@ -26,8 +26,9 @@ $consulta=mysqli_query($bd, "SELECT * from persona");
 $filas=[];
 while($fila = mysqli_fetch_assoc($consulta)){
     $fila["enlace"]="<a href='abrir.php?id={$fila["id_persona"]}'>".
-        "<img src='imagenes/24x24/ver.png'></a>";
+        "<img src='../../imagenes/24x24/ver.png'></a>";
     
+    $filas[]=$fila;
 }
 
 //dibuja la plantilla de la vista
