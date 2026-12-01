@@ -12,7 +12,7 @@ mysqli_report(MYSQLI_REPORT_OFF);
 
 $usuario=getenv("MYSQL_USER");
 $contrasenia=getenv("MYSQL_PASSWORD");
-$servidor="localhost:3307";
+$servidor=getenv("MYSQL_SERVIDOR");
 $basedatos=getenv("MYSQL_DATABASE");
 
 $bd=mysqli_connect($servidor, $usuario, $contrasenia, $basedatos);
@@ -23,15 +23,19 @@ if($bd->connect_errno){
 $bd->set_charset("utf8");
 
 $consulta=mysqli_query($bd, "SELECT * from persona");
-$fila=mysqli_fetch_assoc();
-
+$filas=[];
+while($fila = mysqli_fetch_assoc($consulta)){
+    $fila["enlace"]="<a href='abrir.php?id={$fila["id_persona"]}'>".
+        "<img src='imagenes/24x24/ver.png'></a>";
+    
+}
 
 //dibuja la plantilla de la vista
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera();
 finCabecera();
 inicioCuerpo("otra página", $barra);
-cuerpo(); //llamo a la vista
+cuerpo($filas); //llamo a la vista
 finCuerpo();
 
 // **********************************************************
@@ -39,8 +43,29 @@ finCuerpo();
 function cabecera() {}
 
 //vista
-function cuerpo(){
+function cuerpo(array $f){
 
-    
+    ?> 
+        <br><br>
+        <table>
+            <thead>
+                <tr>
+                    <th>nombre</th>
+                    <th>direccion</th>
+                    <th>edad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php 
+                foreach($f as $fila){
+                    echo "<tr>";
+                    echo "<td>{$fila["nombre"]}";
+                    echo "<td>{$fila["enlace"]}";
+                    echo "</tr>".PHP_EOL;
+                }
+                ?>
+            </tbody>
+        </table>
+    <?php
 
 }
